@@ -19,8 +19,9 @@ class Board:
         self.ships = []
 
     # Method for checking if coordinates(x, y) are from 0 - 9(fall within the grid size)
-    def is_valid_coord(self, x, y):
-        if x >= 0 and x < config.GRID_SIZE and y >= 0 and y < config.GRID_SIZE:
+    @staticmethod
+    def is_valid_coord(x, y):
+        if 0 <= x < config.GRID_SIZE and 0 <= y < config.GRID_SIZE:
             return True
         else:
             return False
@@ -28,7 +29,7 @@ class Board:
     # What happens when a block is attacked.
     # First, check if coordinate is valid. Then decide on HIT and MISS.
     def receive_attack(self, x, y):
-        if self.is_valid_coord(x, y) == False:
+        if not self.is_valid_coord(x, y):
             return "INVALID"
 
         # Python grids are structured (row, columns). The row number is chosen first, then the column.
@@ -36,6 +37,10 @@ class Board:
 
         if current_square == config.SHIP:
             self.grid[y][x] = config.HIT
+            for ship in self.ships:
+                if (x, y) in ship.coordinates:
+                    ship.hits += 1
+                    break
             return "HIT"
         elif current_square == config.EMPTY:
             self.grid[y][x] = config.MISS
@@ -58,7 +63,7 @@ class Board:
                 if square == config.SHIP:
                     new_row.append(config.EMPTY)
                 else:
-                    new_row.append(config.square)
+                    new_row.append(square)
             hidden_grid.append(new_row)
         return hidden_grid
 

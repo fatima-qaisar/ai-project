@@ -46,7 +46,7 @@ def place_ship(board, ship, x, y, orientation):
             place_y = y + i
 
         # Mark EMPTY as having a SHIP
-        board.grid[place_x][place_y] = config.SHIP
+        board.grid[place_y][place_x] = config.SHIP
 
         ship.coordinates.append((place_x, place_y))
 
