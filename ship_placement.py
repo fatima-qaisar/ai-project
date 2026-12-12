@@ -70,6 +70,9 @@ def place_ships_randomly(board):
                 place_ship(board, new_ship, x, y, orientation)
                 placed = True # loop breaks
 
+
+# Test 2: Ships placed.
+# Status: Pass
 if __name__ == "__main__":
     from board import Board
 
